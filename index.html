@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Шкільна їдальня 2.0 | NextLab</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <h1>Шкільна їдальня 2.0</h1>
+    <p class="muted">Навчальне меню: дані та ціни вигадані.</p>
+
+    <section class="panel" aria-label="Фільтри меню">
+      <div class="filters">
+        <label class="filter" for="searchInput">
+          <span>Пошук за назвою</span>
+          <input id="searchInput" type="search" placeholder="Наприклад, суп" autocomplete="off" disabled>
+        </label>
+        <label class="filter" for="categorySelect">
+          <span>Категорія</span>
+          <select id="categorySelect" disabled>
+            <option value="all">Усі категорії</option>
+            <option value="Перша страва">Перша страва</option>
+            <option value="Основна страва">Основна страва</option>
+            <option value="Гарнір">Гарнір</option>
+            <option value="Салат">Салат</option>
+            <option value="Напій">Напій</option>
+          </select>
+        </label>
+        <label class="filter" for="priceSelect">
+          <span>Максимальна ціна</span>
+          <select id="priceSelect" disabled>
+            <option value="all">Без обмеження</option>
+            <option value="20">до 20 грн</option>
+            <option value="30">до 30 грн</option>
+            <option value="35">до 35 грн</option>
+            <option value="50">до 50 грн</option>
+          </select>
+        </label>
+        <label class="check" for="vegCheck">
+          <input id="vegCheck" type="checkbox" disabled>
+          <span>Лише вегетаріанські</span>
+        </label>
+      </div>
+      <div class="bar">
+        <p id="countText" class="count"></p>
+        <div class="actions">
+          <button id="loadBtn" class="button" type="button">Завантажити меню</button>
+          <button id="errorBtn" class="button" type="button">Імітувати помилку</button>
+          <button id="resetBtn" class="button" type="button" disabled>Скинути все</button>
+        </div>
+      </div>
+    </section>
+
+    <p id="statusText" class="status" role="status" aria-live="polite"></p>
+    <div id="errorPanel" class="error-panel" role="alert" hidden>
+      <strong>Не вдалося отримати меню.</strong>
+      <p>Це навчальна імітація помилки. Ваші фільтри збережено, натисніть «Завантажити меню» ще раз.</p>
+    </div>
+
+    <div id="menuResults" class="menu-grid" aria-live="polite" aria-busy="false"></div>
+    <p id="emptyText" class="empty" hidden>Нічого не знайдено.</p>
+  </main>
+</body>
+</html>
